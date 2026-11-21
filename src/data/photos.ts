@@ -5,7 +5,7 @@ const u = (id: string, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const photos = {
-  hero: u("1673296844329-7b110b0de4ac", 1600), // blue glass towers against the sky
+  hero: "/team/hero-partners.webp", // Partners / Leadership team portrait (transparent cutout)
   curved: u("1723047579305-6cbaeb915f2a", 800), // curved glass facade
   consultants: u("1778050368320-5d522c42f14c", 800), // glass building
   capital: u("1690944851207-3f288c8fcd0b", 800), // towers, looking up

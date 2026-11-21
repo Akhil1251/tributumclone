@@ -29,63 +29,101 @@ export default function Home() {
   return (
     <>
       {/* ═════════════ HERO CARD ═════════════ */}
-      <section className="relative overflow-hidden rounded-[22px] bg-white/40 shadow-[0_40px_80px_-60px_rgba(12,30,58,0.6)] ring-1 ring-white/70 sm:rounded-[28px]">
-        {/* Photo — right side on desktop, banner on mobile */}
-        <div className="relative h-[240px] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] sm:h-[320px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%] lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
-          <Image
-            src={photos.hero}
-            alt="Glass towers against a blue sky"
-            fill
-            priority
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover object-center"
-          />
-          {/* brand-red glass reflection, as in the mockups */}
-          <div className="absolute inset-0 bg-[linear-gradient(200deg,transparent_45%,rgba(209,26,34,0.28)_85%)] mix-blend-multiply" />
-        </div>
+      <section className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] border border-line/60 bg-[radial-gradient(ellipse_80%_55%_at_50%_68%,rgba(147,197,253,0.38)_0%,rgba(191,219,254,0.18)_40%,transparent_75%),linear-gradient(180deg,#ffffff_0%,#f8fbff_50%,#edf5ff_100%)] lg:bg-[radial-gradient(ellipse_55%_65%_at_78%_42%,rgba(147,197,253,0.4)_0%,rgba(191,219,254,0.18)_42%,transparent_75%),linear-gradient(135deg,#ffffff_0%,#f8fbff_45%,#edf5ff_100%)] shadow-[0_25px_60px_-25px_rgba(12,30,58,0.12)]">
+        <div className="relative mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:pb-12 lg:pt-12">
+          <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+            {/* Left Column: text content */}
+            <div className="flex flex-col justify-between lg:col-span-6 xl:col-span-6">
+              <div>
+                <div className="flex items-center gap-4">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-ink">{site.descriptor}</p>
+                  <span className="h-px w-20 bg-ink/30" />
+                </div>
+                <h1 className="display mt-5 text-[2.5rem] text-ink sm:text-[3.2rem] lg:text-[3.6rem] xl:text-[4rem] leading-[1.06]">
+                  Building Value.
+                  <br />
+                  Connecting Opportunities.
+                  <br />
+                  Enabling <em>Growth.</em>
+                </h1>
+                <p className="mt-5 max-w-lg border-l-2 border-brand pl-5 text-[0.95rem] leading-relaxed text-ink-2">
+                  {site.summary}
+                </p>
+              </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-2 sm:px-8 lg:pb-20 lg:pt-14">
-          <div className="max-w-[640px]">
-            <div className="flex items-center gap-4">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-ink">{site.descriptor}</p>
-              <span className="h-px w-20 bg-ink/30" />
+              <div className="mt-7">
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/companies"
+                    className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-medium text-white shadow-[0_12px_28px_-12px_rgba(209,26,34,0.9)] transition-colors hover:bg-brand-dark"
+                  >
+                    Explore Our Companies
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Link>
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center justify-center rounded-lg border border-ink/30 bg-white/60 px-6 py-3.5 text-sm font-medium text-ink backdrop-blur transition-colors hover:border-brand hover:text-brand"
+                  >
+                    About the Group
+                  </Link>
+                </div>
+                <p className="mt-4 flex items-center gap-2.5 text-sm text-ink-2">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand/40">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  </span>
+                  One group. Four complementary businesses.
+                </p>
+              </div>
             </div>
-            <h1 className="display mt-7 text-[2.6rem] text-ink sm:text-[3.6rem] lg:text-[4.2rem]">
-              Building Value.
-              <br />
-              Connecting Opportunities.
-              <br />
-              Enabling <em>Growth.</em>
-            </h1>
-            <p className="mt-7 max-w-lg border-l-2 border-brand pl-5 text-[0.98rem] leading-relaxed text-ink-2">
-              {site.summary}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/companies"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-medium text-white shadow-[0_12px_28px_-12px_rgba(209,26,34,0.9)] transition-colors hover:bg-brand-dark"
-              >
-                Explore Our Companies
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center rounded-lg border border-ink/30 bg-white/60 px-6 py-3.5 text-sm font-medium text-ink backdrop-blur transition-colors hover:border-brand hover:text-brand"
-              >
-                About the Group
-              </Link>
+
+            {/* Right Column: Partners portrait & names matching left column height equally */}
+            <div className="flex flex-col items-center justify-between lg:col-span-6 xl:col-span-6">
+              <div className="relative w-full max-w-[500px] aspect-[1052/722] sm:max-w-[580px] lg:max-w-none lg:flex-1 min-h-[300px] lg:min-h-[380px]">
+                <Image
+                  src={photos.hero}
+                  alt="Tributum Group Partners and Leadership Team"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-contain object-top pointer-events-none drop-shadow-[0_20px_40px_rgba(15,35,65,0.08)]"
+                />
+              </div>
+
+              {/* Floating Partner Names & Roles (aligned to bottom of left column) */}
+              <div className="w-full pt-2">
+                <div className="grid grid-cols-3 gap-2 px-1 text-center sm:gap-4 sm:px-4">
+                  <div>
+                    <p className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink sm:text-[0.76rem] lg:text-[0.82rem]">
+                      Strategic Advisory
+                    </p>
+                    <p className="mt-0.5 text-[0.52rem] font-medium uppercase tracking-[0.12em] text-ink-2/70 sm:text-[0.58rem] lg:text-[0.62rem]">
+                      Consultants
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink sm:text-[0.76rem] lg:text-[0.82rem]">
+                      Managing Director
+                    </p>
+                    <p className="mt-0.5 text-[0.52rem] font-medium uppercase tracking-[0.12em] text-brand sm:text-[0.58rem] lg:text-[0.62rem]">
+                      Tributum Group
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink sm:text-[0.76rem] lg:text-[0.82rem]">
+                      Capital &amp; Trade
+                    </p>
+                    <p className="mt-0.5 text-[0.52rem] font-medium uppercase tracking-[0.12em] text-ink-2/70 sm:text-[0.58rem] lg:text-[0.62rem]">
+                      Global Markets
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="mt-6 flex items-center gap-2.5 text-sm text-ink-2">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand/40">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-              </span>
-              One group. Four complementary businesses.
-            </p>
           </div>
         </div>
 
         {/* Stats bar */}
-        <div className="relative border-t border-white/70 bg-white/80 backdrop-blur-xl">
+        <div className="relative border-t border-line/60 bg-white/70 backdrop-blur-xl">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
             {[
               { k: "4", v: "Group Companies" },
