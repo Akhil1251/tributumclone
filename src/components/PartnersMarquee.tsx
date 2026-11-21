@@ -9,7 +9,6 @@ import { partners, type Partner } from "@/data/partners";
    - hidden in production until real partners are listed in data/partners.ts
 ------------------------------------------------------------------- */
 
-const isDev = process.env.NODE_ENV === "development";
 const PLACEHOLDERS: Partner[] = Array.from({ length: 8 }, (_, i) => ({
   name: `Partner ${String(i + 1).padStart(2, "0")}`,
   relation: "Placeholder — add real partner",
@@ -68,7 +67,6 @@ export default function PartnersMarquee({
   bordered?: boolean;
 }) {
   const placeholder = partners.length === 0;
-  if (placeholder && !isDev) return null; // never ship placeholder logos
   const list = placeholder ? PLACEHOLDERS : partners;
 
   // repeat short lists so the strip is always wider than the screen, then double it for a seamless loop

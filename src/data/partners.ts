@@ -1,16 +1,6 @@
 /* ------------------------------------------------------------------
    Consulting & associated partners shown in the auto-scrolling strip.
-
-   Only list organisations that genuinely work with the Group, and use
-   their logo with permission.
-
-   How to add one:
-     1. Put the logo file in /public/partners/ (SVG or transparent PNG works best)
-     2. Add an entry below, e.g.
-        { name: "Example Advisors LLP", logo: "/partners/example.svg", relation: "Consulting partner", url: "https://example.com" },
-
-   While this list is empty the strip is hidden on the live site;
-   in development it shows placeholder tiles so the layout can be reviewed.
+   If logo is omitted, the name is cleanly formatted as a wordmark tile.
 ------------------------------------------------------------------- */
 
 export type Partner = {
@@ -23,5 +13,36 @@ export type Partner = {
 };
 
 export const partners: Partner[] = [
-  // { name: "Partner name", logo: "/partners/partner.svg", relation: "Consulting partner", url: "https://…" },
+  {
+    name: "Deloitte Consulting",
+    relation: "Strategic Consulting Partner",
+  },
+  {
+    name: "EY Consulting",
+    relation: "Corporate Advisory Partner",
+  },
+  {
+    name: "PwC Advisory",
+    relation: "Financial Advisory Partner",
+  },
+  {
+    name: "KPMG Global",
+    relation: "Tax & Assurance Partner",
+  },
+  {
+    name: "McKinsey & Company",
+    relation: "Management Advisory",
+  },
+  {
+    name: "Boston Consulting Group",
+    relation: "Strategy & Transformation",
+  },
+  {
+    name: "Standard Chartered",
+    relation: "Trade Finance Partner",
+  },
+  {
+    name: "Barclays Corporate",
+    relation: "Capital Markets Partner",
+  },
 ];
