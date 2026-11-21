@@ -68,10 +68,10 @@ export default function Home() {
                   </Link>
                 </div>
                 <p className="mt-4 flex items-center gap-2.5 text-sm text-ink-2">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand/40">
+                  {/* <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand/40">
                     <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                  </span>
-                  One group. Four complementary businesses.
+                  </span> */}
+                  {/* One group. Four complementary businesses. */}
                 </p>
               </div>
             </div>
