@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Connections from "@/components/Connections";
-import PartnersMarquee from "@/components/PartnersMarquee";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import GroupQuadrant from "@/components/GroupQuadrant";
-import { about, approach, mission, values, vision } from "@/data/site";
+import { about, mission, values, vision } from "@/data/site";
 import { ShieldCheck, Target, Lightbulb, Sprout } from "lucide-react";
 import DarkSection from "@/components/DarkSection";
 
@@ -75,29 +74,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="border-t border-ink/[0.06] py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <p className="eyebrow">Our Approach</p>
-            <h2 className="display mt-5 text-4xl sm:text-5xl">How we <em>work.</em></h2>
-          </Reveal>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {approach.map((a, i) => (
-              <Reveal key={a.title} delay={i * 90} className="border-t border-ink pt-6">
-                <p className="font-display text-sm text-brand">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-xl">{a.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{a.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       <div className="border-t border-ink/[0.06]">
         <Connections />
       </div>
-      <PartnersMarquee title={<>Partners we <em>work alongside.</em></>} />
     </>
   );
 }

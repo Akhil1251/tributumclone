@@ -61,7 +61,7 @@ export default function Connections() {
 
         <div className="lg:col-span-6 lg:col-start-7">
           <Reveal>
-            <p className="eyebrow">Who We Are</p>
+            <p className="eyebrow">Group Synergy</p>
             <h2 className="display mt-5 text-4xl sm:text-5xl">
               One engagement can draw on <em>several capabilities.</em>
             </h2>

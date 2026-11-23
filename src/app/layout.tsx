@@ -38,10 +38,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {/* Framed sheet — inset from the window like a printed page */}
         <div className="px-2 pb-2 pt-[76px] sm:px-4 sm:pb-4 sm:pt-[88px] lg:px-6 lg:pb-6">
-          <main id="main" className="overflow-hidden rounded-t-[22px] sm:rounded-t-[28px]">
+          <main id="main" className="mx-auto max-w-[1400px] overflow-hidden rounded-t-[22px] sm:rounded-t-[28px]">
             {children}
           </main>
-          <Footer />
+          <div className="mx-auto max-w-[1400px]">
+            <Footer />
+          </div>
         </div>
       </body>
     </html>
