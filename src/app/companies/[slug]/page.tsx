@@ -52,9 +52,11 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
             fill
             priority
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover"
+            className={`object-cover ${c.id === "consultants" ? "object-bottom lg:object-bottom" : ""}`}
           />
-          <div className="absolute inset-0 bg-[linear-gradient(200deg,transparent_50%,rgba(12,30,58,0.25)_100%)]" />
+          {c.id !== "consultants" && (
+            <div className="absolute inset-0 bg-[linear-gradient(200deg,transparent_50%,rgba(12,30,58,0.25)_100%)]" />
+          )}
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-4 sm:px-8 lg:pb-16 lg:pt-10">

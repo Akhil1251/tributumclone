@@ -49,7 +49,7 @@ export default function AtmosPoleSections() {
           <Reveal className="mb-12 max-w-2xl">
             <p className="eyebrow !text-[#ff5d63]">Inside the unit</p>
             <h2 className="display mt-5 text-4xl sm:text-5xl">
-              One pole. <em className="!text-[#ff5d63]">Many systems.</em>
+              One pole. <em className="!text-[#ff5d63]">Many solutions.</em>
             </h2>
             <p className="mt-5 text-white/60">Select a point to explore.</p>
           </Reveal>

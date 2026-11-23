@@ -4,10 +4,10 @@
 
 export const site = {
   name: "Tributum Group",
-  tagline: "Building Value. Connecting Opportunities. Enabling Growth.",
+  tagline: "The Power to Move Forward. The Vision to Go Further.",
   descriptor: "A Diversified Business Group",
   summary:
-    "A diversified business group focused on strategic consulting, capital solutions, international trade and power-sector opportunities.",
+    "Inspired by the seven horses, symbolising strength, energy and continuous progress, Tributum Group brings together diverse businesses, expertise and opportunities under one vision — creating value and driving growth across industries.",
   email: "info@tributum.in",
   phone: "+91 99103 28734",
   phoneHref: "+919910328734",

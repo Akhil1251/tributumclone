@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-10 py-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-3">
-              <Logo />
+              <Logo showTagline />
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
             </div>
 

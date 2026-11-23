@@ -7,6 +7,7 @@ import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { companies } from "@/data/site";
+import { companyPhotos } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Our Companies",
@@ -28,9 +29,10 @@ export default function CompaniesPage() {
             <Reveal key={c.id}>
               <Link
                 href={`/companies/${c.slug}`}
-                className="group grid overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.3)] md:grid-cols-12"
+                className="group grid overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.3)] lg:grid-cols-12"
               >
-                <div className={`relative flex flex-col justify-between gap-10 p-7 md:col-span-4 md:p-10 ${i % 2 ? "bg-night text-white" : "bg-brand text-white"}`}>
+                {/* Brand Block */}
+                <div className={`relative flex flex-col justify-between gap-10 p-7 lg:col-span-3 lg:p-9 ${i % 2 ? "bg-night text-white" : "bg-brand text-white"}`}>
                   <div className="dot-grid-dark pointer-events-none absolute inset-0" />
                   <div className="relative flex items-center justify-between">
                     <span className="font-display text-5xl text-white/25">0{i + 1}</span>
@@ -41,18 +43,34 @@ export default function CompaniesPage() {
                     <h2 className="mt-2 font-display text-2xl leading-tight md:text-[1.7rem]">{c.name}</h2>
                   </div>
                 </div>
-                <div className="flex flex-col p-7 md:col-span-8 md:p-10">
-                  <Image src={c.logo} alt={`${c.short} logo`} width={560} height={170} className="mb-6 h-10 w-auto self-start md:h-12" />
-                  <p className="display text-2xl md:text-3xl">{c.headline}</p>
-                  <p className="mt-4 leading-relaxed text-muted">{c.summary}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {c.services.slice(0, 4).map((s) => (
-                      <li key={s} className="rounded-full bg-paper px-3.5 py-1.5 text-xs text-ink-2">{s}</li>
-                    ))}
-                  </ul>
+
+                {/* Company Details */}
+                <div className="flex flex-col justify-between p-7 lg:col-span-5 lg:p-9">
+                  <div>
+                    <Image src={c.logo} alt={`${c.short} logo`} width={560} height={170} className="mb-6 h-10 w-auto self-start md:h-12" />
+                    <p className="display text-2xl md:text-3xl">{c.headline}</p>
+                    <p className="mt-4 leading-relaxed text-muted">{c.summary}</p>
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {c.services.slice(0, 4).map((s) => (
+                        <li key={s} className="rounded-full bg-paper px-3.5 py-1.5 text-xs text-ink-2">{s}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-brand">
                     Explore {c.short} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
+                </div>
+
+                {/* Company Hero Image */}
+                <div className="relative min-h-[240px] overflow-hidden bg-slate-100 lg:col-span-4 lg:min-h-0">
+                  <Image
+                    src={companyPhotos[c.id]}
+                    alt={`${c.name} visual`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 100vw"
+                    className={`object-cover transition-transform duration-700 group-hover:scale-105 ${c.id === "consultants" ? "object-bottom" : "object-center"}`}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent lg:bg-gradient-to-r lg:from-white/40 lg:via-transparent lg:to-transparent" />
                 </div>
               </Link>
             </Reveal>

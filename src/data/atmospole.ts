@@ -6,11 +6,11 @@
 export const poleFeatures = [
   {
     title: "Solar Panel",
-    text: "The crown-mounted solar panel powers the pole's sensors, displays and lights, reducing grid dependency.",
-    points: ["Self-powered daytime operation", "Mounted at the crown for clear sun exposure"],
-    x: 44,
-    y: 12.6,
-    detail: { src: "head", x: 49.7, y: 13, zoom: 2.4 },
+    text: "The solar panel mounted on the light fixture powers the pole's sensors, displays and lights, reducing grid dependency.",
+    points: ["Self-powered daytime operation", "Mounted on the light fixture for clear sun exposure"],
+    x: 77,
+    y: 13.8,
+    detail: { src: "head", x: 85, y: 30, zoom: 2.4 },
   },
   {
     title: "Smart Camera",
@@ -69,12 +69,13 @@ export const poleModels = [
 ];
 
 export const poleCapabilities = [
-  "Environmental monitoring",
-  "Two solar lights",
-  "Environmental cleaning",
-  "Digital advertising",
-  "Wi-Fi enabled",
-  "Security camera",
+  "Environmental intelligence & sensing",
+  "Solar-backed smart lighting",
+  "Active mist air-treatment",
+  "Digital display & public messaging",
+  "Connected Wi-Fi & IoT infrastructure",
+  "Security camera & safety analytics",
+  "EV charging ready",
 ];
 
 export const developerBenefits = [
