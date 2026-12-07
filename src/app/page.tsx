@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import ChessHero from "@/components/ChessHero";
+import HomeHeroWithIntro from "@/components/HomeHeroWithIntro";
 import InteractiveGroupBanner from "@/components/InteractiveGroupBanner";
 import PartnersMarquee from "@/components/PartnersMarquee";
 import Reveal from "@/components/Reveal";
@@ -28,8 +28,8 @@ export default function Home() {
 
   return (
     <>
-      {/* ═════════════ HERO CARD ═════════════ */}
-      <ChessHero />
+      {/* ═════════════ INTRO + HERO CARD ═════════════ */}
+      <HomeHeroWithIntro />
 
       {/* Stats bar */}
       <section className="relative mx-auto max-w-[1400px] border-t border-line/60 bg-white/70 backdrop-blur-xl">

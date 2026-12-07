@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -12,15 +13,16 @@ const playfair = Playfair_Display({ subsets: ['latin'], weight: ['600', '700', '
  * Tributum Group hero — 3D chess scene on the right, copy on the left.
  * A white marble queen descends, strikes the board, and the black pieces levitate around her.
  */
-export default function ChessHero() {
+export default function ChessHero({ active = true }: { active?: boolean }) {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const scenePromise = import('./chessScene');
+    if (!active) return;
     let dispose: (() => void) | undefined;
     let cancelled = false;
-    // three.js only runs in the browser — load it lazily so it never touches the server render
-    import('./chessScene').then(({ initChessScene }) => {
+    scenePromise.then(({ initChessScene }) => {
       if (cancelled || !canvasRef.current) return;
       dispose = initChessScene({
         canvas: canvasRef.current,
@@ -31,7 +33,7 @@ export default function ChessHero() {
       });
     });
     return () => { cancelled = true; dispose?.(); };
-  }, []);
+  }, [active]);
 
   return (
     <section ref={heroRef} className={`${styles.hero} ${inter.variable} ${playfair.variable}`}>
