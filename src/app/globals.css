@@ -210,6 +210,8 @@ body {
 
 .smog-blob {
   position: absolute;
+  min-width: 460px;
+  min-height: 460px;
   border-radius: 9999px;
   filter: blur(55px);
   will-change: transform;

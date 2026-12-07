@@ -32,14 +32,14 @@ export default function IntroLoader({ oncePerSession = true, onFinish }: Props) 
   const [phase, setPhase] = useState<Phase>('checking');
 
   const finish = useCallback(() => {
-    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch {}
+    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch { }
     setPhase(p => (p === 'playing' ? 'leaving' : p));
   }, []);
 
   // decide on the client whether to play (sessionStorage is not available during server rendering)
   useEffect(() => {
     let seen = false;
-    try { seen = oncePerSession && sessionStorage.getItem(STORAGE_KEY) === '1'; } catch {}
+    try { seen = oncePerSession && sessionStorage.getItem(STORAGE_KEY) === '1'; } catch { }
     setPhase(seen ? 'done' : 'playing');
     if (seen) onFinish?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -123,8 +123,6 @@ export default function IntroLoader({ oncePerSession = true, onFinish }: Props) 
               <span className={`${styles.introPc} ${styles.introE7} ${styles.introPawn}`}>
                 <span><svg viewBox="0 0 100 100" className={styles.introWhite}><use href="#tgPawn" /></svg></span>
               </span>
-              <div className={styles.introRing} />
-              <div className={styles.introRing} />
             </div>
             <p className={styles.introQuote}>
               “Every pawn is a potential <em>queen</em>.”<cite>— James Mason</cite>
