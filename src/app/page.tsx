@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import ChessHero from "@/components/ChessHero";
 import InteractiveGroupBanner from "@/components/InteractiveGroupBanner";
 import PartnersMarquee from "@/components/PartnersMarquee";
 import Reveal from "@/components/Reveal";
@@ -28,65 +29,10 @@ export default function Home() {
   return (
     <>
       {/* ═════════════ HERO CARD ═════════════ */}
-      <section className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[24px] sm:rounded-[32px] border border-line/60 bg-gradient-to-r from-white via-white/95 to-[#f6faff] shadow-[0_25px_60px_-25px_rgba(12,30,58,0.12)]">
-        {/* Seven Running Horses 3D Visual with Dusty Fog (Right side, static 100% all 7 horses visible) */}
-        <div className="relative mt-8 w-full aspect-[16/9] sm:mt-10 lg:absolute lg:top-12 lg:bottom-[80px] lg:right-0 lg:m-0 lg:w-[62%] xl:w-[66%] pointer-events-none flex items-start justify-end">
-          <div className="relative h-full w-full">
-            <Image
-              src={photos.hero}
-              alt="Seven Running White Horses — Symbol of Strength, Energy and Continuous Progress"
-              fill
-              priority
-              sizes="(min-width: 1024px) 66vw, 100vw"
-              className="object-contain object-top lg:object-right-top"
-            />
-          </div>
-        </div>
+      <ChessHero />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:pb-16 lg:pt-14">
-          <div className="max-w-[620px] pb-4 lg:pb-10">
-            <div className="flex items-center gap-4">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-ink">{site.descriptor}</p>
-              <span className="h-px w-20 bg-ink/30" />
-            </div>
-            <h1 className="display mt-6 text-[2.5rem] text-ink sm:text-[3.2rem] lg:text-[3.8rem] xl:text-[4.2rem] leading-[1.08]">
-              The Power to
-              <br />
-              <em className="text-brand not-italic italic">Move Forward.</em>
-              <br />
-              The Vision to
-              <br />
-              <em className="text-brand not-italic italic">Go Further.</em>
-            </h1>
-            <p className="mt-6 max-w-lg border-l-2 border-brand pl-5 text-[0.98rem] leading-relaxed text-ink-2">
-              {site.summary}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/companies"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-medium text-white shadow-[0_12px_28px_-12px_rgba(209,26,34,0.9)] transition-colors hover:bg-brand-dark"
-              >
-                Explore Our Companies
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center rounded-lg border border-ink/30 bg-white/60 px-6 py-3.5 text-sm font-medium text-ink backdrop-blur transition-colors hover:border-brand hover:text-brand"
-              >
-                About the Group
-              </Link>
-            </div>
-            <p className="mt-5 flex items-center gap-2.5 text-sm text-ink-2">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand/40">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-              </span>
-              One group. Four complementary businesses.
-            </p>
-          </div>
-        </div>
-
-        {/* Stats bar */}
-        <div className="relative border-t border-line/60 bg-white/70 backdrop-blur-xl">
+      {/* Stats bar */}
+      <section className="relative mx-auto max-w-[1400px] border-t border-line/60 bg-white/70 backdrop-blur-xl">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
             {[
               { k: "4", v: "Group Companies" },
@@ -111,7 +57,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-        </div>
       </section>
 
       {/* ═════════════ PARTNERS (auto-scrolling) — right after the hero ═════════════ */}
