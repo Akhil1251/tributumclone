@@ -7,7 +7,7 @@ export default function HomeHeroWithIntro() {
   return (
     <>
       <IntroLoader oncePerSession={false} />
-      <ChessHero />
+      <ChessHero intro={false} />
     </>
   );
 }
