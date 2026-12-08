@@ -54,14 +54,14 @@
 /* phones: artwork on top (cropped around the queen), copy below */
 @media (max-width:760px){
   .hero{height:auto; min-height:0; display:flex; flex-direction:column}
-  .art{position:relative; height:66vw; min-height:250px}
-  .art img{object-position:76% 50%}
-  .copy{position:relative; left:auto; top:auto; width:auto; padding:10px 22px 48px}
+  .art{position:relative; height:auto; min-height:0; aspect-ratio:1160/865}
+  .art img{width:172.4% !important; max-width:none; height:auto !important; left:-72.4% !important; right:auto !important; top:auto !important; bottom:0 !important; object-fit:fill; scale:1}
+  .copy{position:relative; left:auto; top:auto; width:auto; padding:10px 20px 48px}
   .eyebrow{font-size:11px; gap:14px}
   .hero h1{font-size:clamp(34px,10vw,48px); margin-top:20px}
   .lede{font-size:16px; max-width:none; margin-top:18px}
-  .ctas{margin-top:26px; flex-wrap:wrap; gap:12px}
-  .btn{height:50px; padding:0 22px; font-size:15px; border-radius:8px; gap:10px}
+  .ctas{margin-top:26px; display:flex; flex-wrap:nowrap; gap:8px}
+  .btn{height:50px; padding:0 clamp(10px,3vw,22px); font-size:clamp(12.5px,3.6vw,15px); border-radius:8px; gap:8px; white-space:nowrap; flex:1 1 auto; min-width:0}
   .btnRed, .btnGhost{width:auto}
   .tag{font-size:14px; gap:10px; margin-top:22px}
 }
