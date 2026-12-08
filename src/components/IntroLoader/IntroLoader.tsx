@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'], weight: ['500'], variable: '--font-int
 const playfair = Playfair_Display({ subsets: ['latin'], weight: ['600', '800'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' });
 
 const STORAGE_KEY = 'tributum-intro-seen';
-const INTRO_MS = 5000;   // how long the intro plays before it fades out (matches the CSS animation timings)
+const INTRO_MS = 5000;
 const FADE_MS = 850;     // fade-out duration (matches .introOut in the CSS)
 
 // board squares around the move: files b–f, ranks 8–6

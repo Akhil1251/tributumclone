@@ -1,18 +1,22 @@
-/* ---------- INTRO LOADER (2D) ---------- */
+/* ---------- INTRO LOADER (2D) ----------
+   Black screen, a small patch of board around d8. The white pawn on e7 captures the black queen
+   on d8 diagonally, is promoted to a white queen, and a one-line quote appears below. */
 .intro{position:fixed; inset:0; z-index:9999; background:#000; color:#f4ecdc; display:flex; align-items:center; justify-content:center;
   transition:opacity .8s ease, visibility .8s; --s:clamp(62px,13vmin,96px)}
 .introOut{opacity:0; visibility:hidden; pointer-events:none}
-.introBrand{position:absolute; left:0; right:0; top:6vh; text-align:center; line-height:1; animation:iFade 1s .2s ease both}
+.introBrand{position:absolute; left:0; right:0; top:6vh; text-align:center; line-height:1; animation:iBrand .9s 2.15s cubic-bezier(.2,.8,.2,1) both}   /* appears with the new queen */
 .introBrand b{display:block; font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:clamp(18px,1.7vw,26px); letter-spacing:.08em; color:#f4ecdc}
 .introBrand span{display:block; color:#e2262c; font-size:clamp(11px,.9vw,14px); letter-spacing:.42em; margin-top:6px; padding-left:.42em}
 .introStage{display:flex; flex-direction:column; align-items:center}
 
+/* board: files b–f, ranks 8–6, drawn as an outline grid; the edges fade into the black */
 .introBoard{position:relative; width:calc(var(--s) * 5); height:calc(var(--s) * 3); animation:iBoard 1s .1s cubic-bezier(.2,.7,.2,1) both}
 .introGrid{position:absolute; inset:0; display:grid; gap:1px; padding:1px; background:rgba(201,169,107,.6); grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(3,1fr);
   -webkit-mask-image:radial-gradient(ellipse 46% 62% at 50% 36%, #000 52%, transparent 100%);
           mask-image:radial-gradient(ellipse 46% 62% at 50% 36%, #000 52%, transparent 100%)}
-.introLight, .introDark{background:#000}
+.introLight, .introDark{background:#000}   /* outline-only board: thin gold grid lines on black */
 
+/* pieces sit on one square each: d8 = column 3, row 1; e7 = column 4, row 2 */
 .introPc{position:absolute; width:var(--s); height:var(--s); display:block}
 .introPc svg{position:absolute; inset:11%; width:78%; height:78%; overflow:visible; filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))}
 .introD8{left:calc(var(--s) * 2); top:0}
@@ -20,14 +24,18 @@
 .introWhite{fill:url(#tgWhite); stroke:#3a2e22; stroke-width:2.2; stroke-linejoin:round}
 .introBlack{fill:url(#tgBlack); stroke:#c9a96b; stroke-width:2.2; stroke-linejoin:round}
 
+/* move hint on e7 and d8 */
 .introMark{position:absolute; width:var(--s); height:var(--s); box-shadow:inset 0 0 0 3px rgba(226,38,44,.9); background:rgba(226,38,44,.18);
   animation:iFade .4s .8s ease both, iOff .5s 2.2s ease forwards}
 
+/* the black queen: fades in, then is knocked off the board */
 .introBq{animation:iKnock .6s 1.68s cubic-bezier(.3,.6,.4,1) both}
 .introBq svg{animation:iDrop .55s .35s cubic-bezier(.2,.8,.2,1) both}
+/* the white pawn: fades in, glides diagonally e7 → d8 in one smooth slide, then dissolves into light */
 .introPawn{animation:iSlide .85s .95s cubic-bezier(.45,.05,.25,1) both}
 .introPawn > span{position:absolute; inset:0; animation:iDrop .55s .4s cubic-bezier(.2,.8,.2,1) both}
 .introPawn svg{animation:iVanish .45s 1.95s ease-in both}
+/* the promoted white queen rises in its place */
 .introWq svg{animation:iRise .75s 2.15s cubic-bezier(.2,.8,.2,1) both}
 
 .introRing{position:absolute; left:calc(var(--s) * 2); top:0; width:var(--s); height:var(--s); border-radius:50%; border:2px solid #e2262c; opacity:0;
@@ -37,6 +45,7 @@
   background:radial-gradient(circle, rgba(255,236,200,.95) 0%, rgba(232,190,120,.45) 22%, rgba(200,150,80,.12) 45%, transparent 68%);
   mix-blend-mode:screen; pointer-events:none; animation:iGlow 1.3s 2s ease-out both}
 
+/* the quote, on one line */
 .introQuote{margin:clamp(26px,5vh,54px) 0 0; white-space:nowrap; text-align:center; font-family:var(--font-playfair,'Playfair Display'),Georgia,serif;
   font-style:italic; font-weight:600; font-size:clamp(15px,3.1vw,40px); letter-spacing:-.005em; color:#f4ecdc; animation:iUp .9s 2.6s ease both}
 .introQuote em{color:#e2262c; font-weight:800}
@@ -48,6 +57,7 @@
 .introSkip:hover{color:#f4ecdc}
 
 @keyframes iFade{from{opacity:0}to{opacity:1}}
+@keyframes iBrand{from{opacity:0; transform:translateY(-12px); filter:blur(4px)} to{opacity:1; transform:none; filter:none}}
 @keyframes iOff{to{opacity:0}}
 @keyframes iBoard{from{opacity:0; transform:scale(.94)}to{opacity:1; transform:none}}
 @keyframes iDrop{from{opacity:0; transform:translateY(-22%)}to{opacity:1; transform:none}}
