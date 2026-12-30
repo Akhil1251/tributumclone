@@ -38,7 +38,7 @@ const PROJECTS: Project[] = [
     category: 'Infrastructure',
     location: 'Dakar, Senegal | West Africa',
     metric: '€325 Million+',
-    image: '/atmospole/promenade.jpg',
+    image: '/projects/dakar-township.jpg',
     framework: 'EPC-F (Engineering, Procurement, Construction & Financing)',
     highlights: [
       'Project financing facilitated for the Government of Senegal',

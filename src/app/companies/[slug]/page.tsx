@@ -121,6 +121,11 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">Overview</p>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-lg">
+              {c.id === "consultants" && (
+                <p className="font-bold uppercase tracking-wide text-ink">
+                  WE BELIEVE THAT CONSULTING IS ONLY AS GOOD AS THE RESULTS IT DELIVERS.
+                </p>
+              )}
               {c.intro.map((p) => <p key={p}>{p}</p>)}
               {c.id === "power" && (
                 <div className="mt-8 space-y-4 border-t border-line pt-8">

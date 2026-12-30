@@ -31,7 +31,7 @@ export default function PageHero({
         </nav>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display mt-5 max-w-4xl text-4xl sm:text-5xl md:text-6xl">{title}</h1>
-        {intro && <div className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{intro}</div>}
+        {intro && <div className="mt-6 max-w-2xl whitespace-pre-line text-base leading-relaxed text-muted md:text-lg">{intro}</div>}
       </div>
     </section>
   );
