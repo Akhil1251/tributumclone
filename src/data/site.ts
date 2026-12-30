@@ -19,7 +19,7 @@ export const nav = [
   { label: "About Us", href: "/about" },
   { label: "Our Companies", href: "/companies" },
   { label: "Industries", href: "/industries" },
-  { label: "Projects", href: "/projects" },
+  { label: "Track Records", href: "/projects" },
   { label: "Team", href: "/team" },
   { label: "Contact Us", href: "/contact" },
 ];

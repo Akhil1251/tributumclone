@@ -18,7 +18,7 @@ export default function IndustriesPage() {
         eyebrow="Industries & Opportunities"
         crumbs={[{ label: "Industries" }]}
         title={<>Where our businesses <em>intersect.</em></>}
-        intro="Five areas of commercial activity — and the companies that bring capability to each. As the Group's portfolio develops, this section will expand to include completed assignments, selected projects, sector-specific expertise and case studies."
+        intro="Five areas of commercial activity — and the companies that bring capability to each."
       />
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

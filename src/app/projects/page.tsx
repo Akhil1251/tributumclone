@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
 
 export const metadata: Metadata = {
-  title: "Projects — Landmark Projects & Strategic Engagements",
+  title: "Track Records — Landmark Projects & Strategic Engagements",
   description:
     "Landmark projects and strategic engagements across international township development, renewable energy, global trade, structured finance, and urban climate infrastructure.",
 };
