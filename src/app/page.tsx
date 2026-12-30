@@ -32,25 +32,25 @@ export default function Home() {
 
       {/* Stats bar */}
       <section className="relative mx-auto max-w-[1400px] border-t border-line/60 bg-white/70 backdrop-blur-xl">
-          <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
-            {[
-              { num: "€325", unit: "M+", v: "International township project value" },
-              { num: "425", unit: " MW+", v: "Solar energy project portfolio" },
-              { num: "$200", unit: "M+", v: "Domestic & cross-border debt syndication" },
-              { num: "$400", unit: "M+", v: "Proposed urban climate infrastructure investment" },
-            ].map((s, i) => (
-              <div
-                key={s.v}
-                className={`py-6 md:py-7 ${i % 2 ? "border-l border-line pl-5 md:pl-8" : ""} ${i === 2 ? "border-t border-line md:border-l md:border-t-0 md:pl-8" : ""} ${i === 3 ? "border-t border-line md:border-t-0" : ""}`}
-              >
-                <dt className="font-display text-3xl font-bold text-ink md:text-[2.1rem]">
-                  {s.num}
-                  <span className="text-brand">{s.unit}</span>
-                </dt>
-                <dd className="mt-0.5 text-sm text-ink-2">{s.v}</dd>
-              </div>
-            ))}
-          </dl>
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
+          {[
+            { num: "€325", unit: "M+", v: "International Infrastructure Projects Facilitated" },
+            { num: "425", unit: " MW+", v: "Solar Energy Projects Portfolio" },
+            { num: "$200", unit: "M+", v: "Domestic & Cross-Border Debt Syndication" },
+            { num: "$400", unit: "M+", v: "Proposed Urban Climate Infrastructure Investment" },
+          ].map((s, i) => (
+            <div
+              key={s.v}
+              className={`py-6 pr-4 md:py-7 md:pr-6 ${i % 2 ? "border-l border-line pl-5 md:pl-8" : ""} ${i === 2 ? "border-t border-line md:border-l md:border-t-0 md:pl-8" : ""} ${i === 3 ? "border-t border-line md:border-t-0" : ""}`}
+            >
+              <dt className="font-display text-3xl font-bold text-ink md:text-[2.1rem]">
+                {s.num}
+                <span className="text-brand">{s.unit}</span>
+              </dt>
+              <dd className="mt-0.5 text-sm text-ink-2">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
 

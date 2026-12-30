@@ -78,7 +78,7 @@ export default function IntroLoader({ oncePerSession = true, onFinish }: Props) 
         <video
           ref={videoRef}
           className={styles.introVideo}
-          src="/intro-loader.mp4"
+          src="/Chess_Animation_2.0.mp4"
           autoPlay
           muted
           playsInline

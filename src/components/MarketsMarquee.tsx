@@ -64,9 +64,17 @@ export default function MarketsMarquee({ companyId }: { companyId: CompanyId }) 
                   key={`${m.name}-${idx}`}
                   className="flex shrink-0 items-center gap-3 rounded-xl border border-line bg-white px-7 py-4 text-base font-medium text-ink shadow-[0_6px_20px_-10px_rgba(12,21,39,0.12)]"
                 >
-                  <span className="text-2xl leading-none" aria-hidden="true">
-                    {m.flag}
-                  </span>
+                  {m.name === 'GCC' ? (
+                    <img
+                      src="/gcc-flag.svg"
+                      alt="GCC flag"
+                      className="h-5 w-7 rounded-sm object-cover ring-1 ring-black/10"
+                    />
+                  ) : (
+                    <span className="text-2xl leading-none" aria-hidden="true">
+                      {m.flag}
+                    </span>
+                  )}
                   <span>{m.name}</span>
                 </div>
               ))}

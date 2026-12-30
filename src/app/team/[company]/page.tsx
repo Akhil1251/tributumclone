@@ -46,12 +46,14 @@ const COMPANY_TEAMS: Record<string, CompanyTeamConfig> = {
         role: "Director",
         label: "Director",
         photo: "/team/Prashant Kumar.png",
+        bio: "Leads corporate advisory, debt and equity syndication, and transaction structuring across domestic and cross-border mandates.",
       },
       {
         name: "Kamleshwar Tyagi",
         role: "Director",
         label: "Director",
         photo: "/team/Kamleshwar Tyagi.png",
+        bio: "Oversees strategic business consulting, M&A execution, and institutional client relationships.",
       },
     ],
   },
@@ -262,10 +264,6 @@ export default async function CompanyTeamPage({
               <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   {
-                    name: "Ameth El Moustapha DIOP",
-                    photo: "/team/Ameth EI Moustapha DIOP.png",
-                  },
-                  {
                     name: "Chief Justice (Retd.) Iqbal Ahmed Ansari",
                     photo: "/team/Chief Justice (Retd.) Iqbal Ahmed Ansari .png",
                   },
@@ -274,16 +272,20 @@ export default async function CompanyTeamPage({
                     photo: "/team/Dr. Dnyaneshwar M Mulay.png",
                   },
                   {
-                    name: "Harvannsh Chawla",
-                    photo: "/team/Harvannsh Chawla.png",
-                  },
-                  {
                     name: "S K Goyal IAS",
                     photo: "/team/S K Goyal IAS.png",
                   },
                   {
+                    name: "Dr. Harvannsh Chawla",
+                    photo: "/team/Harvannsh Chawla.png",
+                  },
+                  {
                     name: "Yoro Mohamed Diallo",
                     photo: "/team/Yoro Mohamed Diallo.png",
+                  },
+                  {
+                    name: "Ameth El Moustapha DIOP",
+                    photo: "/team/Ameth EI Moustapha DIOP.png",
                   },
                 ].map((advisor, i) => (
                   <Reveal

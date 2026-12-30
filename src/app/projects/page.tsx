@@ -42,25 +42,25 @@ export default function ProjectsPage() {
               <p className="font-display text-2xl font-bold text-white">
                 €325<span className="text-brand">M+</span>
               </p>
-              <p className="mt-1 text-xs text-white/75">Township Value</p>
+              <p className="mt-1 text-xs text-white/75">International Infrastructure Projects Facilitated</p>
             </div>
             <div>
               <p className="font-display text-2xl font-bold text-white">
                 425 <span className="text-brand">MW+</span>
               </p>
-              <p className="mt-1 text-xs text-white/75">Solar Portfolio</p>
+              <p className="mt-1 text-xs text-white/75">Solar Energy Projects Portfolio</p>
             </div>
             <div>
               <p className="font-display text-2xl font-bold text-white">
                 $200<span className="text-brand">M+</span>
               </p>
-              <p className="mt-1 text-xs text-white/75">Debt Syndication</p>
+              <p className="mt-1 text-xs text-white/75">Domestic &amp; Cross-Border Debt Syndication</p>
             </div>
             <div>
               <p className="font-display text-2xl font-bold text-white">
                 $400<span className="text-brand">M+</span>
               </p>
-              <p className="mt-1 text-xs text-white/75">Climate Infrastructure</p>
+              <p className="mt-1 text-xs text-white/75">Proposed Urban Climate Infrastructure Investment</p>
             </div>
           </div>
         </div>

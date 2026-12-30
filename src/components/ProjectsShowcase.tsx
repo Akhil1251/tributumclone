@@ -56,15 +56,15 @@ const PROJECTS: Project[] = [
     category: 'Infrastructure',
     location: 'Afghanistan | Central & South Asia',
     metric: 'Hydropower & Grid',
-    image: '/projects/hero.jpg',
-    framework: 'In Association with Afghan United Bank',
+    image: '/projects/afghanistan-hydro.jpg',
+    framework: 'Hydropower, Power Transmission & Road Infrastructure',
     highlights: [
       'Hydropower projects & power transmission networks',
       'Strategic road infrastructure development',
-      'Close association with Afghan United Bank',
+      'National reconstruction & redevelopment programmes',
     ],
     paragraphs: [
-      "Successfully participated in Afghanistan's reconstruction and redevelopment programmes, in close association with Afghan United Bank, facilitating strategic infrastructure initiatives across hydropower projects, power transmission networks and road infrastructure.",
+      "Successfully participated in Afghanistan's reconstruction and redevelopment programmes, facilitating strategic infrastructure initiatives across hydropower projects, power transmission networks and road infrastructure.",
       "These engagements reflect Tributum's commitment to nation-building, international collaboration and sustainable economic development.",
     ],
   },
@@ -142,7 +142,7 @@ const PROJECTS: Project[] = [
     category: 'Infrastructure',
     location: 'India | GCC Expansion',
     metric: 'USD 400 Million+',
-    image: '/projects/atmospole-delhi.jpg',
+    image: '/atmospole/promenade.jpg',
     framework: 'Proprietary Climate Tech · Accel1 Inc. & IIT Roorkee',
     highlights: [
       'Large-scale deployment envisaged across NCT of Delhi',
@@ -185,11 +185,10 @@ export default function ProjectsShowcase() {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-medium uppercase tracking-wider transition-all ${
-                isActive
-                  ? 'border-brand bg-brand text-white shadow-[0_8px_20px_-8px_rgba(209,26,34,0.7)]'
-                  : 'border-line bg-white text-ink-2 hover:border-brand/40 hover:text-ink'
-              }`}
+              className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-medium uppercase tracking-wider transition-all ${isActive
+                ? 'border-brand bg-brand text-white shadow-[0_8px_20px_-8px_rgba(209,26,34,0.7)]'
+                : 'border-line bg-white text-ink-2 hover:border-brand/40 hover:text-ink'
+                }`}
             >
               {cat}
             </button>
@@ -209,9 +208,8 @@ export default function ProjectsShowcase() {
             >
               {/* Content */}
               <div
-                className={`flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 ${
-                  photoLeft ? 'lg:order-2' : 'lg:order-1'
-                }`}
+                className={`flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 ${photoLeft ? 'lg:order-2' : 'lg:order-1'
+                  }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -251,9 +249,8 @@ export default function ProjectsShowcase() {
 
               {/* Photo */}
               <div
-                className={`relative min-h-[260px] overflow-hidden bg-ink/5 lg:col-span-6 lg:min-h-[360px] ${
-                  photoLeft ? 'lg:order-1' : 'lg:order-2'
-                }`}
+                className={`relative min-h-[260px] overflow-hidden bg-ink/5 lg:col-span-6 lg:min-h-[360px] ${photoLeft ? 'lg:order-1' : 'lg:order-2'
+                  }`}
               >
                 <Image
                   src={project.image}
