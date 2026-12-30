@@ -37,7 +37,7 @@ export const markets: Market[] = [
 
 
   // Middle East
-  { id: "784", name: "Gulf Co-operation Council (GCC)", region: "Middle East", companies: ["consultants", "capital", "impex", "power"], city: "Dubai · Abu Dhabi", coords: [55.27, 25.2] },
+  { id: "784", name: "Gulf Cooperation Council (GCC)", region: "Middle East", companies: ["consultants", "capital", "impex", "power"], city: "Dubai · Abu Dhabi", coords: [55.27, 25.2] },
   // { id: "682", name: "Saudi Arabia", region: "Middle East", companies: [], city: "Riyadh", coords: [46.68, 24.71] },
   // { id: "634", name: "Qatar", region: "Middle East", companies: [], city: "Doha", coords: [51.53, 25.29] },
   // { id: "512", name: "Oman", region: "Middle East", companies: [], city: "Muscat", coords: [58.41, 23.59] },
@@ -51,7 +51,7 @@ export const markets: Market[] = [
   // Europe
   { id: "826", name: "United Kingdom", region: "Europe", companies: ["consultants", "capital"], city: "London", coords: [-0.13, 51.51] },
   { id: "834", name: "Germany", region: "Europe", companies: ["consultants"], city: "London", coords: [-0.13, 51.51] },
-  { id: "124", name: "Czech Republic", region: "Europe", companies: ["consultants",], city: "London", coords: [-0.13, 51.51] },
+  { id: "124", name: "Czech Republic", region: "Europe", companies: ["consultants", "capital"], city: "London", coords: [-0.13, 51.51] },
   { id: "124", name: "France", region: "Europe", companies: ["consultants"], city: "London", coords: [-0.13, 51.51] },
 
 
