@@ -51,7 +51,7 @@ export const markets: Market[] = [
   // Europe
   { id: "826", name: "United Kingdom", region: "Europe", companies: ["consultants", "capital"], city: "London", coords: [-0.13, 51.51] },
   { id: "834", name: "Germany", region: "Europe", companies: ["consultants"], city: "London", coords: [-0.13, 51.51] },
-  { id: "124", name: "Czech Republic", region: "Europe", companies: ["consultants", "capital"], city: "London", coords: [-0.13, 51.51] },
+  { id: "1203", name: "Czech Republic", region: "Europe", companies: ["consultants", "capital"], city: "London", coords: [-0.13, 51.51] },
   { id: "124", name: "France", region: "Europe", companies: ["consultants"], city: "London", coords: [-0.13, 51.51] },
 
 
