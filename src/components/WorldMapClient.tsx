@@ -36,7 +36,7 @@ export default function WorldMapClient({ data, compact = false }: { data: MapDat
   }, []);
 
   const inFilter = (companiesOf: CompanyId[]) =>
-    filter === "all" || companiesOf.includes(filter);
+    filter === "all" ? companiesOf.length > 0 : companiesOf.includes(filter);
 
   const visibleCount = useMemo(
     () => data.markets.filter((m) => inFilter(m.companies)).length,
