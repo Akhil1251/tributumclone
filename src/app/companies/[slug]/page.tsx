@@ -267,31 +267,6 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      {/* Full-width video showcase (Power) */}
-      {c.id === "power" && (
-        <section className="border-t border-line/60 py-16 md:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal>
-              <p className="eyebrow">AtmosPOLE™ in Action</p>
-              <h2 className="display mt-4 text-3xl sm:text-5xl lg:whitespace-nowrap">
-                Engineering Cleaner, <em>Smarter Urban Spaces.</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={80} className="mt-10 overflow-hidden rounded-3xl border border-line bg-black shadow-[0_24px_60px_-20px_rgba(12,21,39,0.35)] ring-1 ring-ink/10">
-              <video
-                src="/3.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                className="w-full max-h-[80vh] object-cover"
-              />
-            </Reveal>
-          </div>
-        </section>
-      )}
-
       {/* Field Deployments Gallery (Power) */}
       {c.id === "power" && <PowerFieldGallery />}
 

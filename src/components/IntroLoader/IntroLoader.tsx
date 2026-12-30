@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './IntroLoader.module.css';
 
 const STORAGE_KEY = 'tributum-intro-seen';
@@ -22,6 +22,7 @@ type Props = {
  */
 export default function IntroLoader({ oncePerSession = true, onFinish }: Props) {
   const [phase, setPhase] = useState<Phase>('checking');
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const finish = useCallback(() => {
     try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch { }
@@ -44,6 +45,12 @@ export default function IntroLoader({ oncePerSession = true, onFinish }: Props) 
     document.body.style.overflow = 'hidden';
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const id = setTimeout(finish, reduced ? 1800 : FALLBACK_MS);
+    const v = videoRef.current;
+    if (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.play().catch(() => finish());
+    }
     return () => { clearTimeout(id); document.body.style.overflow = prevOverflow; };
   }, [phase, finish]);
 
@@ -69,11 +76,14 @@ export default function IntroLoader({ oncePerSession = true, onFinish }: Props) 
       {/* black cover while checking sessionStorage, so the page never flashes before the intro */}
       {phase !== 'checking' && (
         <video
+          ref={videoRef}
           className={styles.introVideo}
           src="/intro-loader.mp4"
           autoPlay
           muted
           playsInline
+          controls={false}
+          disablePictureInPicture
           preload="auto"
           onEnded={finish}
           onError={finish}
