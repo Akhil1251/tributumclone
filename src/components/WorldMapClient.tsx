@@ -207,7 +207,8 @@ export default function WorldMapClient({ data, compact = false }: { data: MapDat
         {/* Region list */}
         <div className={`${compact ? "hidden" : "grid"} grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:gap-y-6`}>
           {regions.map((r) => {
-            const items = data.markets.filter((m) => m.region === r && inFilter(m.companies));
+            const rawItems = data.markets.filter((m) => m.region === r && inFilter(m.companies));
+            const items = rawItems.filter((m, i, arr) => arr.findIndex((x) => x.name === m.name) === i);
             if (!items.length) return null;
             return (
               <div key={r}>

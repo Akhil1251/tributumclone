@@ -218,7 +218,7 @@ export const mission =
 export const about = {
   title: "Beyond Boundaries. Building Enduring Value.",
   paragraphs: [
-    "Built through wisdom, enriched by real life experiences and contemporary pragmatism.\nTributum represents an evolving business ecosystem that brings together complementary capabilities across industries and geographies.",
+    "Built through wisdom, enriched by real life experiences and contemporary pragmatism. Tributum represents an evolving business ecosystem that brings together complementary capabilities across industries and geographies.",
     "It is centred on transforming opportunities into enterprises, fostering strategic partnerships and creating enduring value for our stakeholders.",
   ],
 };

@@ -122,35 +122,37 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
             <p className="eyebrow">Overview</p>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-lg">
               {c.id === "consultants" && (
-                <p className="font-bold uppercase tracking-wide text-ink">
-                  WE BELIEVE THAT CONSULTING IS ONLY AS GOOD AS THE RESULTS IT DELIVERS.
-                </p>
+                  <p className="text-center font-bold uppercase tracking-wide text-ink">
+                    WE BELIEVE THAT CONSULTING IS ONLY AS GOOD AS
+                    <br />
+                    THE RESULTS IT DELIVERS.
+                  </p>
               )}
-              {c.intro.map((p) => <p key={p}>{p}</p>)}
-              {c.id === "power" && (
-                <div className="mt-8 space-y-4 border-t border-line pt-8">
-                  <p className="eyebrow">Innovation &amp; Intellectual Property</p>
-                  <h3 className="font-display text-2xl text-ink">
-                    AtmosPOLE™ — Engineering the Future of Urban Living
-                  </h3>
-                  <p>
-                    AtmosPOLE™, an intelligent urban climate infrastructure platform, has achieved a
-                    significant intellectual property milestone with the formal publication of its
-                    patent application.
-                  </p>
-                  <p>
-                    Combining environmental engineering, intelligent infrastructure and sustainable
-                    urban solutions, AtmosPOLE™ reflects Tributum&apos;s commitment to
-                    technology-led innovation and responsible enterprise.
-                  </p>
-                  <div className="space-y-2 pt-2 text-sm text-ink">
-                    <p><strong className="font-semibold">Technology Partner:</strong> Accel1 Inc., USA</p>
-                    <p><strong className="font-semibold">Research &amp; Impact Assessment Partner:</strong> IIT Roorkee</p>
-                    <p><strong className="font-semibold">Intellectual Property:</strong> Patent Application Published | Trademarked</p>
-                  </div>
+                  {c.intro.map((p) => <p key={p}>{p}</p>)}
+                  {c.id === "power" && (
+                    <div className="mt-8 space-y-4 border-t border-line pt-8">
+                      <p className="eyebrow">Innovation &amp; Intellectual Property</p>
+                      <h3 className="font-display text-2xl text-ink">
+                        AtmosPOLE™ — Engineering the Future of Urban Living
+                      </h3>
+                      <p>
+                        AtmosPOLE™, an intelligent urban climate infrastructure platform, has achieved a
+                        significant intellectual property milestone with the formal publication of its
+                        patent application.
+                      </p>
+                      <p>
+                        Combining environmental engineering, intelligent infrastructure and sustainable
+                        urban solutions, AtmosPOLE™ reflects Tributum&apos;s commitment to
+                        technology-led innovation and responsible enterprise.
+                      </p>
+                      <div className="space-y-2 pt-2 text-sm text-ink">
+                        <p><strong className="font-semibold">Technology Partner:</strong> Accel1 Inc., USA</p>
+                        <p><strong className="font-semibold">Research &amp; Impact Assessment Partner:</strong> IIT Roorkee</p>
+                        <p><strong className="font-semibold">Intellectual Property:</strong> Patent Application Published | Trademarked</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-5">
             <div className="rounded-3xl rounded-tl-[4rem] border border-line bg-paper p-7 md:p-9">
