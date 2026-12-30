@@ -10,6 +10,8 @@ import { companies, nav } from "@/data/site";
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [companiesOpen, setCompaniesOpen] = useState(false);
+  const [teamOpen, setTeamOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
 
@@ -22,6 +24,8 @@ export default function Header() {
 
   useEffect(() => {
     setOpen(false);
+    setCompaniesOpen(false);
+    setTeamOpen(false);
     setSubOpen(false);
   }, [pathname]);
 
@@ -48,23 +52,82 @@ export default function Header() {
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) =>
               item.href === "/companies" ? (
-                <div key={item.href} className="group relative">
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setCompaniesOpen(true)}
+                  onMouseLeave={() => setCompaniesOpen(false)}
+                >
                   <Link
                     href={item.href}
+                    onClick={() => setCompaniesOpen(false)}
                     className={`relative flex items-center gap-1 px-2.5 py-2 text-[0.86rem] transition-colors hover:text-brand xl:px-4 ${
                       isActive(item.href) ? "text-brand" : "text-ink-2"
                     }`}
                   >
                     {item.label}
                     {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-brand" />}
-                    <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
+                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${companiesOpen ? "rotate-180" : ""}`} />
                   </Link>
-                  <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div
+                    className={`absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                      companiesOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
+                    }`}
+                  >
                     <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-xl">
                       {companies.map((c) => (
                         <Link
                           key={c.id}
                           href={`/companies/${c.slug}`}
+                          onClick={() => setCompaniesOpen(false)}
+                          className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-paper"
+                        >
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                            <CompanyIcon id={c.id} className="h-[18px] w-[18px]" />
+                          </span>
+                          <span>
+                            <span className="block text-sm font-medium text-ink">{c.short}</span>
+                            <span className="mt-0.5 block text-xs text-muted">{c.vertical}</span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : item.href === "/team" ? (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setTeamOpen(true)}
+                  onMouseLeave={() => setTeamOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setTeamOpen((v) => !v)}
+                    className={`relative flex cursor-pointer items-center gap-1 px-2.5 py-2 text-[0.86rem] transition-colors hover:text-brand xl:px-4 ${
+                      isActive(item.href) ? "text-brand" : "text-ink-2"
+                    }`}
+                  >
+                    {item.label}
+                    {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-brand" />}
+                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${teamOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    className={`absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                      teamOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
+                    }`}
+                  >
+                    <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-xl">
+                      {[
+                        { id: "consultants" as const, short: "Tributum Consultants", vertical: "Consulting" },
+                        { id: "impex" as const, short: "Tributum Impex", vertical: "International Trade" },
+                        { id: "power" as const, short: "Tributum Power", vertical: "Power & Energy" },
+                        { id: "capital" as const, short: "Unified Capital", vertical: "Capital Advisory" },
+                      ].map((c) => (
+                        <Link
+                          key={c.id}
+                          href={`/team/${c.id}`}
+                          onClick={() => setTeamOpen(false)}
                           className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-paper"
                         >
                           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
@@ -144,6 +207,54 @@ export default function Header() {
                         <Link key={c.id} href={`/companies/${c.slug}`} className="flex items-center gap-3 py-2.5 pl-1">
                           <CompanyIcon id={c.id} className="h-4 w-4 text-brand" />
                           <span className="text-[0.95rem]">{c.short}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : item.href === "/team" ? (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setTeamOpen(true)}
+                  onMouseLeave={() => setTeamOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setTeamOpen((v) => !v)}
+                    className={`relative flex cursor-pointer items-center gap-1 px-2.5 py-2 text-[0.86rem] transition-colors hover:text-brand xl:px-4 ${
+                      isActive(item.href) ? "text-brand" : "text-ink-2"
+                    }`}
+                  >
+                    {item.label}
+                    {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-brand" />}
+                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${teamOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    className={`absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                      teamOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"
+                    }`}
+                  >
+                    <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-3 shadow-xl">
+                      {[
+                        { id: "consultants" as const, short: "Tributum Consultants", vertical: "Consulting" },
+                        { id: "impex" as const, short: "Tributum Impex", vertical: "International Trade" },
+                        { id: "power" as const, short: "Tributum Power", vertical: "Power & Energy" },
+                        { id: "capital" as const, short: "Unified Capital", vertical: "Capital Advisory" },
+                      ].map((c) => (
+                        <Link
+                          key={c.id}
+                          href={`/team/${c.id}`}
+                          onClick={() => setTeamOpen(false)}
+                          className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-paper"
+                        >
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                            <CompanyIcon id={c.id} className="h-[18px] w-[18px]" />
+                          </span>
+                          <span>
+                            <span className="block text-sm font-medium text-ink">{c.short}</span>
+                            <span className="mt-0.5 block text-xs text-muted">{c.vertical}</span>
+                          </span>
                         </Link>
                       ))}
                     </div>

@@ -146,8 +146,8 @@ export default function ChessHero({ intro = true, introOncePerSession = true }: 
             <span className={styles.l}><span><em>Business Forward.</em></span></span>
           </h1>
           <p className={styles.lede}>
-            Tributum Group brings together <strong>complementary businesses,</strong> expertise and opportunities to help
-            enterprises navigate complexity, unlock potential and drive sustainable growth <strong>across industries.</strong>
+            Tributum Group is an India based business solutions enterprise focused on providing global support that
+            facilitates the governments and organizations in providing the best quality infrastructure.
           </p>
           <div className={styles.ctas}>
             <Link href="/companies" className={`${styles.btn} ${styles.btnRed}`}>

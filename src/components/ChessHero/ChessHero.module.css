@@ -30,7 +30,7 @@
 .hero h1 em{font-style:italic; font-weight:800; color:var(--red); letter-spacing:-.052em}
 @keyframes rise{to{transform:none}}
 
-.lede{margin:2.2vw 0 0; max-width:max(340px,36vw); font-size:max(14px,1.222vw); line-height:1.58; color:var(--body);
+.lede{margin:2.2vw 0 0; max-width:max(300px,30vw); font-size:max(14px,1.222vw); line-height:1.58; color:var(--body);
   opacity:0; animation:fade .9s .5s ease forwards}
 .lede strong{font-weight:600; color:#111a2e}
 .ctas{display:flex; gap:1.2vw; margin-top:2.95vw; opacity:0; animation:fade .9s .7s ease forwards}

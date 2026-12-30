@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import HomeHeroWithIntro from "@/components/HomeHeroWithIntro";
 import InteractiveGroupBanner from "@/components/InteractiveGroupBanner";
-import PartnersMarquee from "@/components/PartnersMarquee";
 import Reveal from "@/components/Reveal";
 import Swoosh from "@/components/Swoosh";
 import WorldMapClient from "@/components/WorldMapClient";
@@ -35,32 +34,25 @@ export default function Home() {
       <section className="relative mx-auto max-w-[1400px] border-t border-line/60 bg-white/70 backdrop-blur-xl">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 md:grid-cols-4">
             {[
-              { k: "4", v: "Group Companies" },
-              { k: `${industries.length}`, v: "Core Sectors" },
-              { k: "Multi-country", v: "Market Presence" },
-              { k: "One", v: "Integrated Group", accent: true },
+              { num: "€325", unit: "M+", v: "International township project value" },
+              { num: "425", unit: " MW+", v: "Solar energy project portfolio" },
+              { num: "$200", unit: "M+", v: "Domestic & cross-border debt syndication" },
+              { num: "$400", unit: "M+", v: "Proposed urban climate infrastructure investment" },
             ].map((s, i) => (
               <div
                 key={s.v}
                 className={`py-6 md:py-7 ${i % 2 ? "border-l border-line pl-5 md:pl-8" : ""} ${i === 2 ? "border-t border-line md:border-l md:border-t-0 md:pl-8" : ""} ${i === 3 ? "border-t border-line md:border-t-0" : ""}`}
               >
-                <dt
-                  className={
-                    s.accent
-                      ? "font-accent text-3xl italic text-brand md:text-[2.1rem]"
-                      : "font-display text-3xl text-ink md:text-[2.1rem]"
-                  }
-                >
-                  {s.k}
+                <dt className="font-display text-3xl font-bold text-ink md:text-[2.1rem]">
+                  {s.num}
+                  <span className="text-brand">{s.unit}</span>
                 </dt>
-                <dd className={`mt-0.5 text-sm ${s.accent ? "font-accent italic text-brand" : "text-ink-2"}`}>{s.v}</dd>
+                <dd className="mt-0.5 text-sm text-ink-2">{s.v}</dd>
               </div>
             ))}
           </dl>
       </section>
 
-      {/* ═════════════ PARTNERS (auto-scrolling) — right after the hero ═════════════ */}
-      <PartnersMarquee bordered={false} />
 
       {/* ═════════════ WHO WE ARE ═════════════ */}
       <section className="relative border-t border-ink/[0.08] py-20 md:py-24">
@@ -163,7 +155,7 @@ export default function Home() {
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className={`object-cover transition-transform duration-700 group-hover:scale-105 ${c.id === "consultants" ? "object-bottom" : "object-center"}`}
+                      className={`transition-transform duration-700 group-hover:scale-105 ${c.id === "consultants" ? "object-contain object-bottom" : "object-cover object-center"}`}
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -213,7 +205,7 @@ export default function Home() {
           <Reveal delay={180} className="lg:col-span-3 lg:border-l lg:border-ink/15 lg:pl-8">
             <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-ink/10">
               {[
-                { k: `${markets.length}`, v: "Markets in focus" },
+                { k: "15+", v: "Markets in focus" },
                 { k: "Multiple", v: "Industry verticals" },
                 { k: "Expanding", v: "Market presence" },
               ].map((s) => (
@@ -246,6 +238,74 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Strategic Engagements Gallery */}
+      <section className="border-t border-line/60 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <p className="eyebrow">Government &amp; Institutional Engagements</p>
+            <h2 className="display mt-4 text-3xl sm:text-5xl">
+              Engaging Leadership. <em>Enabling Development.</em>
+            </h2>
+            <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-ink-2">
+              <p>
+                Tributum actively engages with government leadership, policymakers and institutional
+                stakeholders to advance initiatives in sustainable infrastructure, environmental
+                innovation, industrial development and economic growth.
+              </p>
+              <p>
+                Through constructive dialogue and technology-led solutions, we endeavour to align
+                our entrepreneurial initiatives with national and regional development priorities,
+                fostering opportunities for public-private collaboration and sustainable
+                development.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <div className="mt-12 grid w-full gap-6 px-4 md:grid-cols-3 md:px-8">
+          {[
+            {
+              src: "/engagements/1.jpg",
+              title: "Hon'ble Chief Minister of Delhi",
+              subtitle: "Government of NCT of Delhi",
+              desc: "Engagement on sustainable urban development and climate-resilient infrastructure initiatives.",
+            },
+            {
+              src: "/engagements/2.jpg",
+              title: "Hon'ble Shri T. G. Bharat Garu",
+              subtitle: "Minister for Industries, Commerce & Food Processing, Government of Andhra Pradesh",
+              desc: "Engagement on industrial investments, manufacturing and sustainable infrastructure development in Andhra Pradesh.",
+            },
+            {
+              src: "/engagements/3.jpg",
+              title: "Hon'ble Environment Minister of Delhi",
+              subtitle: "Government of NCT of Delhi",
+              desc: "Engagement on air pollution mitigation and AtmosPOLE™ urban climate infrastructure.",
+            },
+          ].map((item, i) => (
+            <Reveal
+              key={item.src}
+              delay={i * 80}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-16px_rgba(12,21,39,0.14)]"
+            >
+              <div className="relative aspect-[4/3.4] overflow-hidden bg-paper">
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-display text-xl text-ink">{item.title}</h3>
+                <p className="mt-1 text-xs font-medium text-brand">{item.subtitle}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-2">{item.desc}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 

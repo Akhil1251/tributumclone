@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
           <Reveal className="space-y-6 text-base leading-relaxed text-muted md:text-lg lg:col-span-6">
-            <p className="eyebrow">Our Story</p>
+            <p className="eyebrow">Our Philosophy</p>
             {about.paragraphs.slice(1).map((p) => (
               <p key={p}>{p}</p>
             ))}

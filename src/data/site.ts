@@ -19,6 +19,7 @@ export const nav = [
   { label: "About Us", href: "/about" },
   { label: "Our Companies", href: "/companies" },
   { label: "Industries", href: "/industries" },
+  { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -51,12 +52,11 @@ export const companies: Company[] = [
     name: "Tributum Consultants Private Limited",
     short: "Tributum Consultants",
     vertical: "Consulting",
-    headline: "Clarity in Strategy. Confidence in Decisions.",
+    headline: "Strategy. Advisory. Growth.",
     summary:
-      "Strategic business consulting, corporate advisory and business transformation support.",
+      "A corporate advisory enterprise specialising in strategic business consulting, debt and equity syndication, mergers and acquisitions, transaction structuring and cross-border business opportunities.",
     intro: [
-      "Tributum Consultants Private Limited is positioned as the Group's consulting platform, focused on helping businesses assess opportunities, address strategic challenges and make informed commercial decisions.",
-      "The company can serve as a partner to organisations seeking structured thinking, business planning and practical support for growth and transformation.",
+      "A corporate advisory enterprise specialising in strategic business consulting, debt and equity syndication, mergers and acquisitions, transaction structuring and cross-border business opportunities.",
     ],
     services: [
       "Business strategy and management consulting",
@@ -87,12 +87,11 @@ export const companies: Company[] = [
     name: "Unified Capital Consulting LLP",
     short: "Unified Capital",
     vertical: "Capital Advisory",
-    headline: "Connecting Businesses with Capital and Opportunity.",
+    headline: "Connecting Enterprise with Capital.",
     summary:
-      "Capital advisory, corporate finance, fundraising support and strategic financial solutions.",
+      "A specialised capital markets advisory enterprise focused on equity fundraising, pre-IPO investments, public offerings and strategic capital structuring, enabling businesses to access capital and transition towards institutional ownership and public markets.",
     intro: [
-      "Unified Capital Consulting LLP is positioned as the Group's capital and financial advisory platform, supporting businesses in evaluating funding options, strengthening financial strategies and exploring suitable capital-raising opportunities.",
-      "The firm's focus is to connect commercial objectives with appropriate financial solutions, while taking into account the needs of businesses, investors and other stakeholders.",
+      "A specialised capital markets advisory enterprise focused on equity fundraising, pre-IPO investments, public offerings and strategic capital structuring, enabling businesses to access capital and transition towards institutional ownership and public markets.",
     ],
     services: [
       "Corporate finance and funding advisory",
@@ -119,12 +118,11 @@ export const companies: Company[] = [
     name: "Tributum Impex LLP",
     short: "Tributum Impex",
     vertical: "International Trade",
-    headline: "Connecting Markets. Enabling Global Trade.",
+    headline: "Commerce Beyond Boundaries.",
     summary:
-      "Domestic and international trade, import-export opportunities, sourcing and commercial partnerships across markets.",
+      "An international trading enterprise focused on energy, commodities and cross-border commerce, leveraging strategic global relationships and market intelligence to connect businesses and opportunities across geographies.",
     intro: [
-      "Tributum Impex LLP is positioned as the Group's international trade platform, focused on facilitating commercial opportunities between suppliers, buyers and markets.",
-      "With a focus on dependable business relationships and commercially viable transactions, the company can build connections across domestic and international supply chains and explore opportunities in cross-border commerce.",
+      "An international trading enterprise focused on energy, commodities and cross-border commerce, leveraging strategic global relationships and market intelligence to connect businesses and opportunities across geographies.",
     ],
     services: [
       "Import and export of goods",
@@ -142,13 +140,11 @@ export const companies: Company[] = [
     name: "Tributum Power Private Limited",
     short: "Tributum Power",
     vertical: "Power & Energy",
-    headline: "Powering Smarter Cities. Advancing a Sustainable Energy Future.",
+    headline: "Engineering a Sustainable Tomorrow.",
     summary:
-      "Tributum Power focuses on AtmosPOLE™, an intelligent urban climate infrastructure platform, alongside emerging opportunities across the renewable power sector.",
+      "A joint venture and technology licensee of Accel1 Inc., USA, focused on technology-driven sustainable urban infrastructure and environmental solutions, with IIT Roorkee as its Research and Impact Assessment Partner. Its flagship innovation, AtmosPOLE™, represents an integrated approach to urban air quality management, intelligent infrastructure and environmental sustainability.",
     intro: [
-      "Tributum Power Private Limited focuses on developing and exploring opportunities at the intersection of smart urban infrastructure, climate technology and renewable energy. A key area of focus is AtmosPOLE™, an India-designed modular urban climate infrastructure platform integrating environmental sensing, air-treatment capabilities, smart lighting, connectivity and digital intelligence to support cleaner, smarter and more resilient cities.",
-      "Alongside AtmosPOLE™, the company aims to explore opportunities across the broader renewable power sector, including solar energy, clean-energy infrastructure, energy-efficient technologies and strategic partnerships for sustainable power solutions.",
-      "Through innovation, technology integration and collaboration with public- and private-sector stakeholders, Tributum Power seeks to contribute to the development of intelligent urban environments and scalable clean-energy solutions.",
+      "A joint venture and technology licensee of Accel1 Inc., USA, focused on technology-driven sustainable urban infrastructure and environmental solutions, with IIT Roorkee as its Research and Impact Assessment Partner.",
     ],
     services: [
       "AtmosPOLE™ urban climate infrastructure",
@@ -190,8 +186,8 @@ export const companyById = Object.fromEntries(
 ) as Record<CompanyId, Company>;
 
 export const whoWeAre = [
-  "Tributum Group brings together complementary business capabilities to help enterprises identify opportunities, navigate complexity and pursue sustainable growth. Through our group companies, we aim to connect business strategy with financial insight, domestic and international markets, and emerging infrastructure opportunities.",
-  "Our approach is built on professionalism, commercial understanding, trusted relationships and a long-term perspective on value creation.",
+  "Tributum is a cosmopolitan group of professionals, entrepreneurs and domain specialists, bringing together diverse expertise, strategic relationships and entrepreneurial vision to create sustainable business value.",
+  "With interests spanning corporate advisory, international commerce, technology-led infrastructure and capital markets, Tributum connects opportunities with capabilities, transcending geographical and conventional business boundaries.",
 ];
 
 export const approach = [
@@ -220,11 +216,10 @@ export const mission =
   "To help businesses unlock opportunities by combining commercial insight, financial understanding, market connectivity and a commitment to responsible growth.";
 
 export const about = {
-  title: "A Group Built Around Opportunity",
+  title: "Beyond Boundaries. Building Enduring Value.",
   paragraphs: [
-    "Tributum Group is envisioned as a diversified business platform bringing together expertise across consulting, capital advisory, international trade and the power sector. Our group structure enables us to focus on distinct business opportunities while maintaining a shared commitment to professionalism, commercial discipline and long-term value creation.",
-    "We believe that sustainable business growth comes from a combination of informed decision-making, strong relationships, effective execution and the ability to adapt to changing markets.",
-    "Through our group companies, we seek to support businesses at different stages of their journey—from identifying opportunities and evaluating financial options to accessing markets and exploring infrastructure-led growth.",
+    "Built on the foundations of knowledge, relationships and enterprise, Tributum represents an evolving business ecosystem that brings together complementary capabilities across industries and geographies.",
+    "It is centred on transforming opportunities into enterprises, fostering strategic partnerships and creating enduring value for our stakeholders.",
   ],
 };
 
@@ -277,37 +272,37 @@ export const industries: {
   lead: CompanyId;
   support: CompanyId[];
 }[] = [
-  {
-    title: "Corporate and Professional Services",
-    text: "Strategy, planning and advisory support for enterprises making considered commercial decisions.",
-    lead: "consultants",
-    support: ["capital"],
-  },
-  {
-    title: "Financial and Capital Advisory",
-    text: "Corporate finance, fundraising, valuation and transaction preparation for growing businesses.",
-    lead: "capital",
-    support: ["consultants"],
-  },
-  {
-    title: "International Trade and Commerce",
-    text: "Sourcing, buyer and supplier development and cross-border commercial coordination.",
-    lead: "impex",
-    support: ["consultants"],
-  },
-  {
-    title: "Energy and Power Infrastructure",
-    text: "Smart urban infrastructure, AtmosPOLE™ and renewable-energy opportunities.",
-    lead: "power",
-    support: ["capital", "impex"],
-  },
-  {
-    title: "Strategic Partnerships and Business Development",
-    text: "Building relationships between businesses, counterparties and markets across the Group.",
-    lead: "consultants",
-    support: ["capital", "impex", "power"],
-  },
-];
+    {
+      title: "Corporate and Professional Services",
+      text: "Strategy, planning and advisory support for enterprises making considered commercial decisions.",
+      lead: "consultants",
+      support: ["capital"],
+    },
+    {
+      title: "Financial and Capital Advisory",
+      text: "Corporate finance, fundraising, valuation and transaction preparation for growing businesses.",
+      lead: "capital",
+      support: ["consultants"],
+    },
+    {
+      title: "International Trade and Commerce",
+      text: "Sourcing, buyer and supplier development and cross-border commercial coordination.",
+      lead: "impex",
+      support: ["consultants"],
+    },
+    {
+      title: "Energy and Power Infrastructure",
+      text: "Smart urban infrastructure, AtmosPOLE™ and renewable-energy opportunities.",
+      lead: "power",
+      support: ["capital", "impex"],
+    },
+    {
+      title: "Strategic Partnerships and Business Development",
+      text: "Building relationships between businesses, counterparties and markets across the Group.",
+      lead: "consultants",
+      support: ["capital", "impex", "power"],
+    },
+  ];
 
 /* How the companies connect — illustrative examples */
 export const connections: { from: CompanyId; to: CompanyId; title: string; text: string }[] = [
@@ -415,8 +410,9 @@ export const disclaimer =
   "Tributum Group is a collective reference to the group companies presented on this website. Each company is a separate legal entity and operates subject to its own business scope, contractual obligations and applicable laws. The information on this website is for general informational purposes only and does not constitute an offer, investment recommendation or financial, legal or tax advice.";
 
 export const clocks = [
-  { city: "New Delhi", tz: "Asia/Kolkata" },
-  { city: "Dubai", tz: "Asia/Dubai" },
+  { city: "India", tz: "Asia/Kolkata" },
   { city: "London", tz: "Europe/London" },
   { city: "Nairobi", tz: "Africa/Nairobi" },
+  { city: "USA", tz: "America/New_York" },
+  { city: "GCC", tz: "Asia/Dubai" },
 ];

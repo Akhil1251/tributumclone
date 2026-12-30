@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import ArrowLink from "@/components/ArrowLink";
 import AtmosPoleSections from "@/components/AtmosPoleSections";
+import PowerPartnersMarquee from "@/components/PowerPartnersMarquee";
+import PowerFieldGallery from "@/components/PowerFieldGallery";
+import MarketsMarquee from "@/components/MarketsMarquee";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { companies, companyById, ipoStages } from "@/data/site";
@@ -45,14 +48,23 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
     <>
       {/* Hero — light card with the company photo, matching the home hero */}
       <section className="relative overflow-hidden rounded-[22px] bg-white/40 shadow-[0_40px_80px_-60px_rgba(12,30,58,0.6)] ring-1 ring-white/70 sm:rounded-[28px]">
-        <div className="relative h-[220px] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] sm:h-[300px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[55%] lg:[mask-image:linear-gradient(to_right,transparent,black_40%)]">
+        <div
+          className={`relative h-[220px] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] sm:h-[300px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto ${c.id === "consultants"
+            ? "lg:w-[46%] lg:[mask-image:linear-gradient(to_right,transparent,black_12%)]"
+            : "lg:w-[55%] lg:[mask-image:linear-gradient(to_right,transparent,black_40%)]"
+            }`}
+        >
           <Image
             src={companyPhotos[c.id]}
             alt=""
             fill
             priority
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className={`object-cover ${c.id === "consultants" ? "object-bottom lg:object-bottom" : ""}`}
+            className={
+              c.id === "consultants"
+                ? "object-contain object-right-bottom mix-blend-multiply"
+                : "object-cover"
+            }
           />
           {c.id !== "consultants" && (
             <div className="absolute inset-0 bg-[linear-gradient(200deg,transparent_50%,rgba(12,30,58,0.25)_100%)]" />
@@ -73,7 +85,19 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               <span className="h-[2px] w-7 bg-brand" />
               0{index + 1} · {c.vertical}
             </p>
-            <h1 className="display mt-5 text-[2.3rem] text-ink sm:text-5xl lg:text-[3.4rem]">{c.name}</h1>
+            <h1
+              className={`display mt-5 text-ink ${c.id === "power"
+                ? "text-3xl sm:text-4xl lg:whitespace-nowrap lg:text-[2.65rem]"
+                : "text-[2.3rem] sm:text-5xl lg:text-[3.4rem]"
+                }`}
+            >
+              {c.name}
+            </h1>
+            {c.id === "power" && (
+              <p className="mt-3 text-sm font-medium text-ink-2 sm:text-base">
+                A joint venture enterprise of Tributum Impex LLP India and Accel1 Inc.USA
+              </p>
+            )}
             <p className="mt-5 border-l-2 border-brand pl-5 font-accent text-xl italic text-ink-2 md:text-2xl">{c.headline}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -94,6 +118,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {c.id === "power" && <PowerPartnersMarquee />}
+
       {/* Overview + services */}
       <section className="py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">
@@ -101,6 +127,29 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
             <p className="eyebrow">Overview</p>
             <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-lg">
               {c.intro.map((p) => <p key={p}>{p}</p>)}
+              {c.id === "power" && (
+                <div className="mt-8 space-y-4 border-t border-line pt-8">
+                  <p className="eyebrow">Innovation &amp; Intellectual Property</p>
+                  <h3 className="font-display text-2xl text-ink">
+                    AtmosPOLE™ — Engineering the Future of Urban Living
+                  </h3>
+                  <p>
+                    AtmosPOLE™, an intelligent urban climate infrastructure platform, has achieved a
+                    significant intellectual property milestone with the formal publication of its
+                    patent application.
+                  </p>
+                  <p>
+                    Combining environmental engineering, intelligent infrastructure and sustainable
+                    urban solutions, AtmosPOLE™ reflects Tributum&apos;s commitment to
+                    technology-led innovation and responsible enterprise.
+                  </p>
+                  <div className="space-y-2 pt-2 text-sm text-ink">
+                    <p><strong className="font-semibold">Technology Partner:</strong> Accel1 Inc., USA</p>
+                    <p><strong className="font-semibold">Research &amp; Impact Assessment Partner:</strong> IIT Roorkee</p>
+                    <p><strong className="font-semibold">Intellectual Property:</strong> Patent Application Published | Trademarked</p>
+                  </div>
+                </div>
+              )}
             </div>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-5">
@@ -153,7 +202,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       {/* IPO pathway (Unified Capital) */}
       {c.id === "capital" && (
         <DarkSection className="py-20 md:py-28">
-          
+
           <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
             <Reveal className="max-w-2xl">
               <p className="eyebrow !text-[#ff5d63]">IPO &amp; Pre-IPO</p>
@@ -169,9 +218,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               {ipoStages.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={i * 90} className="relative pl-12 md:pl-0 md:pt-12">
                   <span
-                    className={`absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border ${
-                      i === ipoStages.length - 1 ? "border-brand bg-brand" : "border-white/40 bg-night"
-                    }`}
+                    className={`absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border ${i === ipoStages.length - 1 ? "border-brand bg-brand" : "border-white/40 bg-night"
+                      }`}
                   >
                     <span className={`h-2 w-2 rounded-full ${i === ipoStages.length - 1 ? "bg-white" : "bg-[#ff5d63]"}`} />
                   </span>
@@ -219,6 +267,34 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
+      {/* Full-width video showcase (Power) */}
+      {c.id === "power" && (
+        <section className="border-t border-line/60 py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <Reveal>
+              <p className="eyebrow">AtmosPOLE™ in Action</p>
+              <h2 className="display mt-4 text-3xl sm:text-5xl lg:whitespace-nowrap">
+                Engineering Cleaner, <em>Smarter Urban Spaces.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={80} className="mt-10 overflow-hidden rounded-3xl border border-line bg-black shadow-[0_24px_60px_-20px_rgba(12,21,39,0.35)] ring-1 ring-ink/10">
+              <video
+                src="/3.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full max-h-[80vh] object-cover"
+              />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* Field Deployments Gallery (Power) */}
+      {c.id === "power" && <PowerFieldGallery />}
+
       {/* AtmosPOLE showcase (Power) */}
       {c.id === "power" && <AtmosPoleSections />}
 
@@ -256,23 +332,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* Markets */}
-      {companyMarkets.length > 0 && (
-        <section className="py-16 md:py-20">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal className="flex flex-col gap-6 border-t border-line pt-10 md:flex-row md:items-start md:justify-between">
-              <div>
-                <p className="eyebrow">Markets in Focus</p>
-                <p className="mt-4 font-display text-5xl text-brand">{companyMarkets.length}</p>
-              </div>
-              <ul className="flex max-w-3xl flex-wrap gap-2">
-                {companyMarkets.map((m) => (
-                  <li key={m.id} className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink-2">{m.name}</li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-      )}
+      {/* Markets in focus — live right-to-left marquee */}
+      <MarketsMarquee companyId={c.id} />
 
       {c.closing ? <CtaBand title={c.closing.title} text={c.closing.text} /> : <CtaBand />}
 
