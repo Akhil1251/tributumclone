@@ -193,7 +193,7 @@ export default async function CompanyTeamPage({
                 delay={i * 80}
                 className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_8px_28px_-14px_rgba(12,21,39,0.1)]"
               >
-                <div className="relative flex aspect-[4/3.6] items-center justify-center bg-paper">
+                <div className="relative flex aspect-[3/4] items-center justify-center bg-white">
                   {person.photo ? (
                     <Image
                       src={person.photo}
@@ -231,10 +231,10 @@ export default async function CompanyTeamPage({
               </Reveal>
               <div className="mt-6 max-w-sm">
                 <Reveal className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_8px_28px_-14px_rgba(12,21,39,0.1)]">
-                  <div className="relative aspect-[4/3.6] bg-paper">
+                  <div className="relative aspect-[3/4] bg-white">
                     <Image
                       src="/team/ps-mentor.jpg"
-                      alt="PS"
+                      alt="P S Tiwana"
                       fill
                       className="object-cover object-top"
                     />
@@ -291,7 +291,7 @@ export default async function CompanyTeamPage({
                     delay={i * 70}
                     className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_8px_28px_-14px_rgba(12,21,39,0.1)]"
                   >
-                    <div className="relative aspect-[4/3.6] bg-paper">
+                    <div className="relative aspect-[3/4] bg-white">
                       <Image
                         src={advisor.photo}
                         alt={advisor.name}

@@ -85,12 +85,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               <span className="h-[2px] w-7 bg-brand" />
               0{index + 1} · {c.vertical}
             </p>
-            <h1
-              className={`display mt-5 text-ink ${c.id === "power"
-                ? "text-3xl sm:text-4xl lg:whitespace-nowrap lg:text-[2.65rem]"
-                : "text-[2.3rem] sm:text-5xl lg:text-[3.4rem]"
-                }`}
-            >
+            <h1 className="display mt-5 text-3xl text-ink sm:text-4xl lg:whitespace-nowrap lg:text-[2.35rem]">
               {c.name}
             </h1>
             {c.id === "power" && (
