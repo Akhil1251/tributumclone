@@ -62,13 +62,13 @@ export default function CompaniesPage() {
                 </div>
 
                 {/* Company Hero Image */}
-                <div className="relative min-h-[240px] overflow-hidden bg-slate-100 lg:col-span-4 lg:min-h-0">
+                <div className={`relative min-h-[240px] overflow-hidden lg:col-span-4 lg:min-h-0 ${c.id === "consultants" ? "bg-white" : "bg-slate-100"}`}>
                   <Image
                     src={companyPhotos[c.id]}
                     alt={`${c.name} visual`}
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
-                    className={`object-cover transition-transform duration-700 group-hover:scale-105 ${c.id === "consultants" ? "object-bottom" : "object-center"}`}
+                    className={`transition-transform duration-700 group-hover:scale-105 ${c.id === "consultants" ? "object-contain object-center" : "object-cover object-center"}`}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent lg:bg-gradient-to-r lg:from-white/40 lg:via-transparent lg:to-transparent" />
                 </div>
