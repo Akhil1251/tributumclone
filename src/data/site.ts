@@ -9,7 +9,7 @@ export const site = {
   summary:
     "Inspired by the seven horses, symbolising strength, energy and continuous progress, Tributum Group brings together diverse businesses, expertise and opportunities under one vision — creating value and driving growth across industries.",
   email: "info@tributum.in",
-  phone: "+91 99103 28734",
+  phone: "+91 9811426314",
   phoneHref: "+919910328734",
   location: "India",
 };
