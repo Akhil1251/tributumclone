@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     await Promise.all([
       // 1. Notification email to your team
       sendResendEmail(apiKey, {
-        from: `${name} <${process.env.CONTACT_TO_EMAIL || "info@tributum.in"}>`,
+        from: `${name} <noreply@tributum.in>`,
         to: [toEmail],
         reply_to: email,
         subject: `New Enquiry from ${name}${interest ? ` — ${interest}` : ""}`,
