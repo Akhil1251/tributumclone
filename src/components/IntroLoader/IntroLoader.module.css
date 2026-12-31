@@ -7,6 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   transition: opacity .8s ease, visibility .8s;
 }
 
@@ -17,15 +18,19 @@
 }
 
 .introVideo {
-  width: 50%;
-  max-height: 50vh;
+  width: 82%;
+  max-width: 1200px;
+  max-height: 85vh;
   object-fit: contain;
   pointer-events: none;
 }
 
 @media (max-width: 768px) {
   .introVideo {
-    width: 90%;
-    max-height: 75vh;
+    width: 100%;
+    max-width: none;
+    max-height: 90vh;
+    transform: scale(1.12);
+    transform-origin: center;
   }
 }
