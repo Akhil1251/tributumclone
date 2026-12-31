@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const interests = ["Consulting", "Capital Advisory", "International Trade", "Power & Energy", "Other"];
@@ -7,6 +7,13 @@ const interests = ["Consulting", "Capital Advisory", "International Trade", "Pow
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  const thankYouRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") {
+      thankYouRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,7 +39,7 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="flex flex-col items-start rounded-3xl border border-line bg-paper p-8 md:p-12">
+      <div ref={thankYouRef} className="flex flex-col items-start rounded-3xl border border-line bg-paper p-8 md:p-12">
         <CheckCircle2 className="h-10 w-10 text-brand" strokeWidth={1.4} />
         <h3 className="display mt-6 text-3xl">Thank you.</h3>
         <p className="mt-3 max-w-md text-muted">

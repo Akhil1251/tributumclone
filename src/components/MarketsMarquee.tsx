@@ -46,14 +46,14 @@ export default function MarketsMarquee({ companyId }: { companyId: CompanyId }) 
           </div>
 
           <div
-            className="w-full flex-1 overflow-hidden"
+            className="w-full flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{
               WebkitMaskImage:
                 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
               maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
             }}
           >
-            <div className="flex w-max animate-[marketsMarquee_28s_linear_infinite] items-center gap-4 will-change-transform hover:[animation-play-state:paused]">
+            <div className="flex w-max animate-[marketsMarquee_55s_linear_infinite] items-center gap-4 will-change-transform hover:[animation-play-state:paused]">
               {[...companyMarkets, ...companyMarkets].map((m, idx) => (
                 <div
                   key={`${m.id}-${idx}`}

@@ -14,6 +14,7 @@ export default function Header() {
   const [teamOpen, setTeamOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
+  const [teamSubOpen, setTeamSubOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,6 +28,7 @@ export default function Header() {
     setCompaniesOpen(false);
     setTeamOpen(false);
     setSubOpen(false);
+    setTeamSubOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -222,9 +224,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => setTeamOpen((v) => !v)}
-                    className={`relative flex cursor-pointer items-center gap-1 px-2.5 py-2 text-[0.86rem] transition-colors hover:text-brand xl:px-4 ${
-                      isActive(item.href) ? "text-brand" : "text-ink-2"
-                    }`}
+                    className="flex w-full items-center justify-between py-4 text-left font-display text-2xl"
                   >
                     {item.label}
                     {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-brand" />}

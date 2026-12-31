@@ -62,7 +62,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
             sizes="(min-width: 1024px) 55vw, 100vw"
             className={
               c.id === "consultants"
-                ? "object-contain object-right-bottom mix-blend-multiply"
+                ? "object-contain object-bottom lg:object-right-bottom mix-blend-multiply"
                 : "object-cover"
             }
           />
