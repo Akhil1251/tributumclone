@@ -84,12 +84,12 @@ export default function WorldMapClient({ data, compact = false }: { data: MapDat
 
             {/* Highlighted markets */}
             <g>
-              {data.markets.map((m) => {
+              {data.markets.map((m, idx) => {
                 const on = inFilter(m.companies);
                 const isActive = active === m.id;
                 return (
                   <path
-                    key={m.id}
+                    key={`${m.id}-${idx}`}
                     d={m.d}
                     fill={isActive ? "#d11a22" : on ? "#163a6e" : "#b9c8dc"}
                     fillOpacity={on ? (isActive ? 1 : 0.88) : 0.7}
